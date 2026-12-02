@@ -12,7 +12,7 @@ import sys
 ENTRY = (
     "I spun your burrito for two full minutes, beeped like a proud little "
     "oven, and served it ice-cold in the middle because I was too busy "
-    "admiring how well it rotates."
+    "admiring my own spin."
 )
 
 
