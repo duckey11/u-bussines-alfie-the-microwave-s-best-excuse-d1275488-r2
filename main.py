@@ -18,8 +18,13 @@ ENTRY = (
 
 def main():
     out_dir = sys.argv[1] if len(sys.argv) > 1 else "/output"
+    existed = os.path.isdir(out_dir)
     os.makedirs(out_dir, exist_ok=True)
-    os.chmod(out_dir, 0o755)
+    if not existed:
+        try:
+            os.chmod(out_dir, 0o755)
+        except OSError:
+            pass
     entry_path = os.path.join(out_dir, "entry.txt")
     with open(entry_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY + "\n")
